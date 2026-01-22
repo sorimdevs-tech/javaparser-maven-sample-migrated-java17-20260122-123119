@@ -38,6 +38,8 @@ public class LogicPositivizer {
              */
             @Override
             public Visitable visit(IfStmt n, Void arg) {
+        Objects.requireNonNull(arg, "arg cannot be null");
+        Objects.requireNonNull(n, "n cannot be null");
                 // Figure out what to get and what to cast simply by looking at the AST in a debugger! 
                 n.getCondition().ifBinaryExpr(binaryExpr -> {
                     if (binaryExpr.getOperator() == BinaryExpr.Operator.NOT_EQUALS && n.getElseStmt().isPresent()) {
